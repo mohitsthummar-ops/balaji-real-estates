@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Balaji Real Estates | Ultra-Luxury & Architectural Masterpieces</title>
+  <meta name="description" content="Balaji Real Estates represents the pinnacle of luxury property, offering bespoke architectural masterpieces worldwide." />
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Cormorant Garamond for Headings, Inter for Body -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- GSAP for Luxury Animations (Alternative to Framer Motion for Vanilla HTML) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  
+  
+  <!-- Custom Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'lux-white': '#F4F1EA', /* Warm light sand/greige */
+            'lux-ivory': '#EBE5DC', /* Slightly deeper architectural taupe */
+            'lux-pearl': '#FCFBFA', 
+            'lux-beige': '#DFD7CB', /* Rich sandstone for borders/accents */
+            'lux-gold': '#C5A975',
+            'lux-gold-light': '#DFC8A0',
+            'lux-charcoal': '#2B3035',
+            'lux-gray': '#888D94',
+            'lux-forest': '#1A362D'
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Cormorant Garamond', 'serif'],
+          },
+          borderRadius: {
+            'lux': '18px',
+          },
+          boxShadow: {
+            'lux-soft': '0 20px 40px rgba(0, 0, 0, 0.05)',
+            'lux-hover': '0 30px 60px rgba(197, 169, 117, 0.15)',
+          }
+        }
+      }
+    }
+  </script>
+  
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-lux-white text-lux-charcoal font-sans antialiased overflow-x-hidden selection:bg-lux-gold selection:text-white">
+
+  <!-- PREMIUM PRELOADER -->
+  <div id="preloader" class="fixed inset-0 z-[100] bg-lux-pearl flex items-center justify-center flex-col origin-top">
+    <div class="overflow-hidden mb-6 flex items-center justify-center space-x-6 preloader-text translate-y-full">
+      <img src="images/logo.png" alt="Logo" class="w-16 h-16 rounded-lg shadow-lux-soft" />
+      <h1 class="text-4xl font-serif tracking-[0.4em] uppercase text-lux-charcoal">BALAJI</h1>
+    </div>
+    <div class="w-48 h-[1px] bg-lux-beige overflow-hidden relative">
+      <div class="absolute top-0 left-0 h-full bg-lux-gold w-0 preloader-bar"></div>
+    </div>
+  </div>
+
+  <!-- CUSTOM CURSOR -->
+  <div class="cursor-dot hidden lg:block"></div>
+  <div class="cursor-outline hidden lg:block"></div>
+
+  <!-- NAVIGATION -->
+  <nav id="navbar" class="fixed w-full z-50 transition-all duration-700 py-8 px-8 lg:px-16 text-white bg-gradient-to-b from-black/60 to-transparent">
+    <div class="flex justify-between items-center max-w-[1800px] mx-auto">
+      <a href="#" class="flex items-center space-x-4 relative z-10 lux-hover-target group">
+        <img src="images/logo.png" alt="Balaji Logo" class="w-12 h-12 rounded opacity-90 group-hover:opacity-100 transition-opacity" />
+        <div class="flex flex-col items-start leading-none">
+          <span class="text-3xl font-serif tracking-widest uppercase">BALAJI</span>
+          <span class="text-[9px] font-sans tracking-[0.4em] text-lux-gold mt-1">Real Estates</span>
+        </div>
+      </a>
+      
+      <div class="hidden lg:flex items-center space-x-12">
+        <a href="#properties" class="nav-link text-sm uppercase tracking-widest font-medium lux-hover-target">Properties</a>
+        <a href="#amenities" class="nav-link text-sm uppercase tracking-widest font-medium lux-hover-target">Amenities</a>
+        <a href="#gallery" class="nav-link text-sm uppercase tracking-widest font-medium lux-hover-target">Gallery</a>
+        <a href="#contact" class="nav-link text-sm uppercase tracking-widest font-medium lux-hover-target">Contact</a>
+      </div>
+
+      <button class="hidden lg:flex items-center justify-center border border-white/30 px-8 py-3 rounded-lux text-sm uppercase tracking-widest hover:bg-white hover:text-black transition-all duration-300 lux-hover-target">
+        Schedule Visit
+      </button>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobileMenuBtn" class="lg:hidden z-10 flex flex-col space-y-2 lux-hover-target">
+        <span class="w-8 h-px bg-current block transition-all"></span>
+        <span class="w-8 h-px bg-current block transition-all"></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="relative h-screen w-full flex items-center justify-center overflow-hidden">
+    <div class="absolute inset-0 w-full h-full">
+      <img src="images/luxury_interior_1783324636382.png" alt="Balaji Real Estates — Luxury Living" class="w-full h-full object-cover object-center hero-img" />
+      <div class="absolute inset-0 bg-black/40"></div>
+    </div>
+    
+    <div class="relative z-10 text-center text-white px-4 max-w-5xl mx-auto flex flex-col items-center justify-center h-full pt-12">
+      <p class="hero-text text-xs lg:text-sm uppercase tracking-[0.4em] mb-6 opacity-0 text-lux-gold-light">Exclusive Real Estate Collection</p>
+      
+      <h1 class="text-5xl lg:text-[7rem] font-serif leading-[1.05] mb-8">
+        <div class="overflow-hidden pb-2"><div class="hero-title-line translate-y-[120%]">Artistry in</div></div>
+        <div class="overflow-hidden pb-2"><div class="hero-title-line translate-y-[120%] italic text-lux-gold-light">Architecture</div></div>
+      </h1>
+      
+      <p class="hero-text text-lg lg:text-xl font-light opacity-0 max-w-2xl text-white/90 mb-10 leading-relaxed">
+        Discover the world's most extraordinary residences, crafted for those who demand uncompromising luxury and timeless elegance.
+      </p>
+      <div class="hero-btn opacity-0 mt-2 relative z-[60]">
+        <a href="#properties" class="inline-block bg-lux-gold text-white px-10 py-4 rounded-lux uppercase tracking-widest text-sm hover:bg-white hover:text-lux-charcoal transition-all duration-500 lux-hover-target shadow-lux-soft cursor-none">
+          Explore Collection
+        </a>
+      </div>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="scroll-indicator opacity-0 absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center space-y-4">
+      <span class="text-[9px] uppercase tracking-[0.3em] text-white/70 writing-vertical">Scroll to discover</span>
+      <div class="w-px h-20 bg-gradient-to-b from-white to-transparent scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- SEARCH / FILTER -->
+  <section class="py-16 px-4 lg:px-16 bg-lux-ivory border-b border-lux-beige">
+    <div class="max-w-[1400px] mx-auto bg-white rounded-lux shadow-lux-soft p-10 border border-lux-beige/50 flex flex-col lg:flex-row items-center justify-between gap-8 reveal-up">
+      <div class="w-full lg:w-1/4">
+        <label class="block text-[10px] uppercase tracking-widest text-lux-gold mb-2">Location</label>
+        <input type="text" placeholder="Mumbai, Goa, Bangalore, Delhi..." class="w-full bg-transparent border-b border-lux-gray/30 pb-2 text-lg font-serif italic outline-none focus:border-lux-gold transition-colors placeholder:text-lux-gray/50" />
+      </div>
+      <div class="w-full lg:w-1/4">
+        <label class="block text-[10px] uppercase tracking-widest text-lux-gold mb-2">Property Type</label>
+        <select class="w-full bg-transparent border-b border-lux-gray/30 pb-2 text-lg font-serif italic outline-none focus:border-lux-gold transition-colors text-lux-charcoal appearance-none cursor-pointer">
+          <option>All Residences</option>
+          <option>Penthouses</option>
+          <option>Villas</option>
+          <option>Estates</option>
+        </select>
+      </div>
+      <div class="w-full lg:w-1/4">
+        <label class="block text-[10px] uppercase tracking-widest text-lux-gold mb-2">Budget</label>
+        <select class="w-full bg-transparent border-b border-lux-gray/30 pb-2 text-lg font-serif italic outline-none focus:border-lux-gold transition-colors text-lux-charcoal appearance-none cursor-pointer">
+          <option>Any Price</option>
+          <option>$5M - $10M</option>
+          <option>$10M - $25M</option>
+          <option>$25M+</option>
+        </select>
+      </div>
+      <div class="w-full lg:w-auto">
+        <button class="w-full lg:w-auto bg-lux-charcoal text-white px-10 py-4 rounded-lux uppercase tracking-widest text-sm hover:bg-lux-gold transition-all duration-500 lux-hover-target">
+          Search
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED PROPERTIES -->
+  <section id="properties" class="py-32 px-4 lg:px-16 bg-lux-white">
+    <div class="max-w-[1600px] mx-auto">
+      <div class="flex flex-col lg:flex-row justify-between items-end mb-20 reveal-up">
+        <div>
+          <span class="text-[11px] uppercase tracking-[0.3em] text-lux-gold mb-4 block">Curated Selection</span>
+          <h2 class="text-5xl lg:text-6xl font-serif">Featured <span class="italic text-lux-gold">Masterpieces</span></h2>
+        </div>
+        <a href="#" class="mt-8 lg:mt-0 text-sm uppercase tracking-widest border-b border-lux-charcoal pb-1 hover:text-lux-gold hover:border-lux-gold transition-colors lux-hover-target">
+          View All Properties
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+        <!-- Property 1 -->
+        <div class="group cursor-pointer reveal-up">
+          <div class="relative overflow-hidden rounded-lux aspect-[4/5] mb-6">
+            <img src="images/property_beach_1783324664107.png" alt="Villa" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-8">
+              <button class="bg-white/20 backdrop-blur-md text-white border border-white/50 px-6 py-3 rounded-full text-xs uppercase tracking-widest hover:bg-white hover:text-black transition-colors w-full lux-hover-target">
+                View Details
+              </button>
+            </div>
+            <span class="absolute top-6 left-6 bg-white/90 backdrop-blur text-[10px] uppercase tracking-widest px-4 py-2 rounded-full">New Listing</span>
+          </div>
+          <div class="flex justify-between items-start">
+            <div>
+              <h3 class="text-2xl font-serif mb-2 group-hover:text-lux-gold transition-colors">The Azure Horizon</h3>
+              <p class="text-lux-gray text-sm italic font-serif">Juhu Beach, Mumbai</p>
+            </div>
+            <p class="text-xl font-serif">₹18.5 Cr</p>
+          </div>
+          <div class="flex gap-6 mt-4 text-xs text-lux-gray uppercase tracking-widest border-t border-lux-beige pt-4">
+            <span>6 Beds</span>
+            <span>8 Baths</span>
+            <span>12,400 Sq Ft</span>
+          </div>
+        </div>
+
+        <!-- Property 2 -->
+        <div class="group cursor-pointer reveal-up" style="transition-delay: 100ms;">
+          <div class="relative overflow-hidden rounded-lux aspect-[4/5] mb-6">
+            <img src="images/penthouse_property_1783324696408.png" alt="Penthouse" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-8">
+              <button class="bg-white/20 backdrop-blur-md text-white border border-white/50 px-6 py-3 rounded-full text-xs uppercase tracking-widest hover:bg-white hover:text-black transition-colors w-full lux-hover-target">
+                View Details
+              </button>
+            </div>
+          </div>
+          <div class="flex justify-between items-start">
+            <div>
+              <h3 class="text-2xl font-serif mb-2 group-hover:text-lux-gold transition-colors">Skyline Pinnacle</h3>
+              <p class="text-lux-gray text-sm italic font-serif">Golf Course Road, Gurugram</p>
+            </div>
+            <p class="text-xl font-serif">₹24 Cr</p>
+          </div>
+          <div class="flex gap-6 mt-4 text-xs text-lux-gray uppercase tracking-widest border-t border-lux-beige pt-4">
+            <span>4 Beds</span>
+            <span>5 Baths</span>
+            <span>6,800 Sq Ft</span>
+          </div>
+        </div>
+
+        <!-- Property 3 -->
+        <div class="group cursor-pointer reveal-up" style="transition-delay: 200ms;">
+          <div class="relative overflow-hidden rounded-lux aspect-[4/5] mb-6">
+            <img src="images/estate_mansion_1783324768605.png" alt="Estate" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-8">
+              <button class="bg-white/20 backdrop-blur-md text-white border border-white/50 px-6 py-3 rounded-full text-xs uppercase tracking-widest hover:bg-white hover:text-black transition-colors w-full lux-hover-target">
+                View Details
+              </button>
+            </div>
+          </div>
+          <div class="flex justify-between items-start">
+            <div>
+              <h3 class="text-2xl font-serif mb-2 group-hover:text-lux-gold transition-colors">Grandeur Estate</h3>
+              <p class="text-lux-gray text-sm italic font-serif">Whitefield, Bangalore</p>
+            </div>
+            <p class="text-xl font-serif">₹35 Cr</p>
+          </div>
+          <div class="flex gap-6 mt-4 text-xs text-lux-gray uppercase tracking-widest border-t border-lux-beige pt-4">
+            <span>12 Beds</span>
+            <span>14 Baths</span>
+            <span>22,000 Sq Ft</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDITORIAL ABOUT SECTION -->
+  <section class="py-32 bg-lux-ivory border-y border-lux-beige overflow-hidden">
+    <div class="max-w-[1600px] mx-auto px-4 lg:px-16 flex flex-col lg:flex-row items-center gap-20">
+      <div class="w-full lg:w-1/2 reveal-left">
+        <div class="relative">
+          <div class="aspect-[3/4] rounded-lux overflow-hidden">
+            <img src="images/luxury_interior_1783324636382.png" alt="Interior" class="w-full h-full object-cover" />
+          </div>
+          <div class="absolute -bottom-12 -right-12 bg-white p-8 rounded-lux shadow-lux-soft max-w-xs hidden md:block">
+            <p class="text-5xl font-serif text-lux-gold mb-2">25<span class="text-2xl">+</span></p>
+            <p class="text-xs uppercase tracking-widest text-lux-gray">Years redefining luxury real estate globally</p>
+          </div>
+        </div>
+      </div>
+      <div class="w-full lg:w-1/2 reveal-right">
+        <span class="text-[11px] uppercase tracking-[0.3em] text-lux-gold mb-6 block">The Balaji Standard</span>
+        <h2 class="text-4xl lg:text-6xl font-serif leading-tight mb-8">Elevating Life to an <br/><span class="italic text-lux-gold">Art Form</span></h2>
+        <p class="text-lg text-lux-gray font-light mb-6">
+          Balaji Real Estates is more than an agency; it is a curator of exceptional lifestyles. We connect visionary individuals with architectural marvels that inspire.
+        </p>
+        <p class="text-lg text-lux-gray font-light mb-12">
+          Every property in our portfolio is selected for its uncompromising design, unparalleled location, and timeless elegance. Welcome to a world without compromise.
+        </p>
+        
+        <div class="grid grid-cols-2 gap-8 mb-12">
+          <div>
+            <div class="w-12 h-px bg-lux-gold mb-4"></div>
+            <h4 class="font-serif text-xl mb-2">Bespoke Service</h4>
+            <p class="text-sm text-lux-gray">White-glove advisory tailored to your unique aspirations.</p>
+          </div>
+          <div>
+            <div class="w-12 h-px bg-lux-gold mb-4"></div>
+            <h4 class="font-serif text-xl mb-2">Global Access</h4>
+            <p class="text-sm text-lux-gray">Exclusive off-market properties across 40+ premier destinations.</p>
+          </div>
+        </div>
+
+        <a href="#" class="inline-flex items-center gap-4 text-sm uppercase tracking-widest font-medium hover:text-lux-gold transition-colors lux-hover-target group">
+          Discover Our Story
+          <span class="w-12 h-px bg-lux-charcoal group-hover:bg-lux-gold transition-colors"></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- AMENITIES (Grid Layout) -->
+  <section id="amenities" class="py-32 px-4 lg:px-16 bg-lux-white">
+    <div class="max-w-[1400px] mx-auto text-center mb-20 reveal-up">
+      <span class="text-[11px] uppercase tracking-[0.3em] text-lux-gold mb-4 block">Uncompromising Lifestyle</span>
+      <h2 class="text-4xl lg:text-6xl font-serif">Premium <span class="italic text-lux-gold">Amenities</span></h2>
+    </div>
+    
+    <div class="max-w-[1200px] mx-auto grid grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-16">
+      <!-- Amenity Items -->
+      <div class="text-center group reveal-up">
+        <div class="w-16 h-16 mx-auto border border-lux-beige rounded-full flex items-center justify-center mb-6 group-hover:border-lux-gold group-hover:bg-lux-ivory transition-all duration-500">
+          <svg class="w-6 h-6 text-lux-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+        </div>
+        <h4 class="font-serif text-lg mb-2">Smart Home</h4>
+        <p class="text-xs text-lux-gray uppercase tracking-widest">Integrated Systems</p>
+      </div>
+      
+      <div class="text-center group reveal-up" style="transition-delay: 100ms;">
+        <div class="w-16 h-16 mx-auto border border-lux-beige rounded-full flex items-center justify-center mb-6 group-hover:border-lux-gold group-hover:bg-lux-ivory transition-all duration-500">
+          <svg class="w-6 h-6 text-lux-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path></svg>
+        </div>
+        <h4 class="font-serif text-lg mb-2">Infinity Pool</h4>
+        <p class="text-xs text-lux-gray uppercase tracking-widest">Panoramic Views</p>
+      </div>
+
+      <div class="text-center group reveal-up" style="transition-delay: 200ms;">
+        <div class="w-16 h-16 mx-auto border border-lux-beige rounded-full flex items-center justify-center mb-6 group-hover:border-lux-gold group-hover:bg-lux-ivory transition-all duration-500">
+          <svg class="w-6 h-6 text-lux-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+        </div>
+        <h4 class="font-serif text-lg mb-2">Private Cinema</h4>
+        <p class="text-xs text-lux-gray uppercase tracking-widest">Dolby Atmos Setup</p>
+      </div>
+
+      <div class="text-center group reveal-up" style="transition-delay: 300ms;">
+        <div class="w-16 h-16 mx-auto border border-lux-beige rounded-full flex items-center justify-center mb-6 group-hover:border-lux-gold group-hover:bg-lux-ivory transition-all duration-500">
+          <svg class="w-6 h-6 text-lux-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905 0 .714-.211 1.412-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2.5"></path></svg>
+        </div>
+        <h4 class="font-serif text-lg mb-2">Wellness Spa</h4>
+        <p class="text-xs text-lux-gray uppercase tracking-widest">In-house Sanctuary</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMMERSIVE PARALLAX -->
+  <section id="parallax-section" class="relative h-[80vh] overflow-hidden flex items-center justify-center">
+    <div class="absolute inset-0" id="parallax-bg">
+      <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=2500&auto=format&fit=crop" class="absolute w-full h-[140%] -top-[20%] object-cover" />
+      <div class="absolute inset-0 bg-black/40"></div>
+    </div>
+    <div class="relative z-10 text-center text-white p-8">
+      <h2 class="text-5xl lg:text-7xl font-serif mb-6">Experience the <span class="italic text-lux-gold-light">Extraordinary</span></h2>
+      <button class="border border-white px-10 py-4 rounded-lux uppercase tracking-widest text-sm hover:bg-white hover:text-black transition-all duration-500 lux-hover-target">
+        Request Virtual Tour
+      </button>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="py-32 px-4 lg:px-16 bg-lux-ivory border-t border-lux-beige">
+    <div class="max-w-[1200px] mx-auto text-center reveal-up">
+      <svg class="w-12 h-12 text-lux-gold mx-auto mb-8 opacity-50" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+      <h3 class="text-3xl lg:text-5xl font-serif leading-relaxed mb-12 italic transition-all duration-700 hover:text-lux-gold">
+        "Balaji Real Estates delivered an experience beyond our highest expectations. The attention to detail and discretion during our penthouse acquisition was truly world-class."
+      </h3>
+      <p class="uppercase tracking-[0.2em] text-sm font-medium">Rajesh & Priya Sharma</p>
+      <p class="text-lux-gray text-xs uppercase tracking-widest mt-2">Mumbai, Maharashtra</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contact" class="bg-lux-charcoal text-white pt-32 pb-12 px-4 lg:px-16 transition-all duration-1000">
+    <div class="max-w-[1600px] mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16 mb-24">
+      <div>
+        <div class="flex items-center space-x-4 mb-4">
+          <img src="images/logo.png" alt="Balaji Logo" class="w-12 h-12 rounded" />
+          <a href="#" class="text-4xl font-serif tracking-widest uppercase text-white">BALAJI</a>
+        </div>
+        <span class="text-xs uppercase tracking-[0.4em] text-lux-gold block mb-8">Real Estates</span>
+        <p class="text-sm text-gray-400 font-light leading-loose hover:text-gray-200 transition-colors duration-500">
+          The global authority in premium real estate, offering bespoke services for the world's most discerning clientele.
+        </p>
+      </div>
+      <div>
+        <h4 class="text-xs uppercase tracking-[0.2em] text-lux-gold mb-8">Portfolio</h4>
+        <ul class="space-y-4 text-sm font-light text-gray-400">
+          <li><a href="#" class="hover:text-white transition-colors">Villas & Estates</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Penthouses</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Private Islands</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">New Developments</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-xs uppercase tracking-[0.2em] text-lux-gold mb-8">Offices</h4>
+        <ul class="space-y-4 text-sm font-light text-gray-400">
+          <li>Mumbai (HQ)</li>
+          <li>Delhi NCR</li>
+          <li>Bangalore</li>
+          <li>Hyderabad</li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-xs uppercase tracking-[0.2em] text-lux-gold mb-8">Inquiries</h4>
+        <a href="mailto:info@balajirealestates.in" class="text-xl font-serif italic hover:text-lux-gold transition-colors duration-500 block mb-4">info@balajirealestates.in</a>
+        <a href="tel:+919876543210" class="text-sm font-light text-gray-400 hover:text-white transition-colors duration-500 block">+91 98765 43210</a>
+      </div>
+    </div>
+    <div class="max-w-[1600px] mx-auto pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center text-xs text-gray-500 font-light">
+      <p>&copy; 2026 Balaji Real Estates. All rights reserved.</p>
+      <div class="flex space-x-8 mt-4 md:mt-0">
+        <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+        <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
